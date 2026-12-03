@@ -23,20 +23,8 @@ const CASES = [
       { metric: '3x', label: 'Faster service onboarding' },
       { metric: 'Unified', label: 'Single billing platform across BUs' },
     ],
-    tags: ['Platform Consolidation', 'Multi-Service Billing', 'Operations'],
+    tags: ['Platform Consolidation', 'Multi-Service Billing', 'Finance Integration'],
     accentColor: '#3B82F6',
-  },
-  {
-    company: 'Camall',
-    type: 'Identity & Access Management',
-    challenge:
-      'Needed a modern, standards-compliant OpenID Connect authentication provider built for European compliance requirements, deployed at scale for enterprise customers.',
-    outcome: [
-      { metric: 'OIDC', label: 'Standards-compliant from day one' },
-      { metric: 'EU-ready', label: 'GDPR & regional data residency' },
-    ],
-    tags: ['OpenID Connect', 'Authentication', 'European Compliance'],
-    accentColor: '#8B5CF6',
   },
 ]
 
@@ -50,15 +38,15 @@ export function CaseStories() {
         <div className="reveal text-center mb-16">
           <Badge variant="purple" className="mb-4">Case Stories</Badge>
           <h2 className="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold text-[var(--color-text-primary)] mb-4">
-            Built alongside real teams
+            Billing projects, built alongside real teams
           </h2>
           <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-            Here's how we've partnered with companies to deliver production systems, not promises.
+            How we have helped companies make billing as flexible as their pricing.
           </p>
         </div>
 
         {/* Cards */}
-        <div className="reveal-group grid md:grid-cols-3 gap-8">
+        <div className="reveal-group grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {CASES.map(({ company, type, challenge, outcome, tags, accentColor }) => (
             <article
               key={company}

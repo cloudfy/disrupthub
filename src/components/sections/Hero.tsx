@@ -3,6 +3,13 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 
+const HERO_FACTS = [
+  { value: '2–4 wks', label: 'From billing assessment to a prioritized roadmap', accent: '#8B5CF6' },
+  { value: '4', label: 'Platforms: Chargebee, Zuora, Zenskar and Lago', accent: '#3B82F6' },
+  { value: '3', label: 'Ways to work with us: lead, assist or hybrid', accent: '#8B5CF6' },
+  { value: 'Yours', label: 'Every artifact documented and owned by your team', accent: '#3B82F6' },
+]
+
 export function Hero() {
   const sectionRef = useScrollReveal<HTMLElement>()
 
@@ -39,65 +46,48 @@ export function Hero() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
         {/* Left — content */}
         <div>
-          <div
-            className="reveal mb-6"
-            style={{ animationDelay: '0ms' }}
-          >
-            <Badge variant="purple">AI-Native from day one</Badge>
+          <div className="reveal mb-6" style={{ animationDelay: '0ms' }}>
+            <Badge variant="purple">Billing &amp; finance modernization</Badge>
           </div>
 
           <h1
-            className="reveal font-[var(--font-display)] text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)] mb-6"
+            className="reveal font-[var(--font-display)] text-5xl sm:text-6xl lg:text-[4rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)] mb-6"
             style={{ transitionDelay: '80ms' }}
           >
-            AI-Native
-            <br />
-            <span className="gradient-text">Software</span>
-            <br />
-            Operations
+            Billing that keeps up with your <span className="gradient-text">pricing.</span>
           </h1>
 
           <p
             className="reveal text-lg sm:text-xl text-[var(--color-text-secondary)] leading-relaxed max-w-lg mb-8"
             style={{ transitionDelay: '160ms' }}
           >
-            We don't build systems <em>for</em> you — we build them <strong>with</strong> you.
-            From specification to production in weeks, not quarters.
+            We modernize quote, billing, invoicing and finance integration for media, software and
+            fintech companies, so you launch new pricing faster, stop revenue leakage and close the
+            books with confidence.
           </p>
 
-          <div
-            className="reveal flex flex-wrap gap-4"
-            style={{ transitionDelay: '240ms' }}
-          >
+          <div className="reveal flex flex-wrap gap-4" style={{ transitionDelay: '240ms' }}>
             <Link to="/contact" tabIndex={-1}>
               <Button variant="primary" size="lg">
-                Start Building →
+                Book a billing assessment →
               </Button>
             </Link>
-            <Link to="/how-we-build" tabIndex={-1}>
+            <Link to="/how-we-work" tabIndex={-1}>
               <Button variant="secondary" size="lg">
-                How We Build
+                See how we work
               </Button>
             </Link>
           </div>
         </div>
 
-        {/* Right — stat cards */}
+        {/* Right — fact cards */}
         <div className="reveal-scale hidden md:grid grid-cols-2 gap-4">
-          {[
-            { value: 'Weeks', label: 'Time to first production deploy', accent: '#8B5CF6' },
-            { value: '100%', label: 'AI-assisted delivery pipeline', accent: '#3B82F6' },
-            { value: '3→1', label: 'Spec, build and operate in one team', accent: '#8B5CF6' },
-            { value: 'Zero', label: 'Slide decks without running code', accent: '#3B82F6' },
-          ].map(({ value, label, accent }) => (
+          {HERO_FACTS.map(({ value, label, accent }) => (
             <div
               key={label}
               className="bg-white border border-[var(--color-border)] rounded-2xl p-6 card-hover"
             >
-              <p
-                className="font-[var(--font-display)] text-3xl font-bold mb-1"
-                style={{ color: accent }}
-              >
+              <p className="font-[var(--font-display)] text-3xl font-bold mb-1" style={{ color: accent }}>
                 {value}
               </p>
               <p className="text-sm text-[var(--color-text-secondary)] leading-snug">{label}</p>

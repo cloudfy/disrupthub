@@ -4,16 +4,27 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Input, Select, Textarea } from '@/components/ui/FormFields'
 import { sendContactEmail, type ContactFormData } from '@/lib/contact'
+import { CONTACT_EMAIL } from '@/lib/site'
+import { usePageMeta } from '@/hooks/usePageMeta'
 
 type FormState = 'idle' | 'loading' | 'success' | 'error'
 
-const ROLE_OPTIONS = [
-  { value: '', label: 'Select a role...' },
-  { value: 'cto', label: 'CTO / VP Engineering' },
-  { value: 'cfo', label: 'CFO / Finance' },
-  { value: 'cpo', label: 'CPO / Product' },
-  { value: 'ceo', label: 'CEO / Founder' },
-  { value: 'engineering-lead', label: 'Engineering Lead' },
+const INDUSTRY_OPTIONS = [
+  { value: '', label: 'Select an industry...' },
+  { value: 'media', label: 'Media' },
+  { value: 'software', label: 'Software' },
+  { value: 'fintech', label: 'Fintech' },
+  { value: 'other', label: 'Other' },
+]
+
+const PLATFORM_OPTIONS = [
+  { value: '', label: 'Select a platform...' },
+  { value: 'chargebee', label: 'Chargebee' },
+  { value: 'zuora', label: 'Zuora' },
+  { value: 'zenskar', label: 'Zenskar' },
+  { value: 'lago', label: 'Lago' },
+  { value: 'in-house', label: 'In-house / ERP' },
+  { value: 'spreadsheets', label: 'Spreadsheets / none yet' },
   { value: 'other', label: 'Other' },
 ]
 
@@ -21,8 +32,8 @@ const CONTACT_DETAILS = [
   {
     icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
     label: 'Email',
-    value: 'hello@disrupt.hub',
-    href: 'mailto:hello@disrupt.hub',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
@@ -50,13 +61,19 @@ function SuccessState() {
         Message sent!
       </h3>
       <p className="text-[var(--color-text-secondary)] max-w-sm">
-        We'll be in touch within one business day. Looking forward to building together.
+        We'll come back within one business day with a proposed next step.
       </p>
     </div>
   )
 }
 
 export default function Contact() {
+  usePageMeta({
+    title: 'Contact',
+    path: '/contact',
+    description:
+      'Tell us about your pricing, your systems and where it hurts. We come back within one business day with a proposed next step.',
+  })
   const headerRef = useScrollReveal<HTMLDivElement>()
   const [formState, setFormState] = useState<FormState>('idle')
   const [errors, setErrors] = useState<Partial<ContactFormData>>({})
@@ -64,7 +81,8 @@ export default function Contact() {
     name: '',
     email: '',
     company: '',
-    role: '',
+    industry: '',
+    platform: '',
     message: '',
   })
 
@@ -108,10 +126,11 @@ export default function Contact() {
           <div ref={headerRef} className="reveal text-center mb-16">
             <Badge variant="purple" className="mb-4">Get in Touch</Badge>
             <h1 className="font-[var(--font-display)] text-5xl sm:text-6xl font-extrabold text-[var(--color-text-primary)] mb-6 leading-tight">
-              Ready to Build With Us?
+              Let's find the leaks in your quote-to-cash.
             </h1>
             <p className="text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-              Tell us about your challenge. We'll scope a first sprint and show you what's possible in weeks, not quarters.
+              Tell us about your pricing, your systems and where it hurts. We will come back within one
+              business day with a proposed next step.
             </p>
           </div>
         </div>
@@ -164,11 +183,25 @@ export default function Contact() {
                       required
                     />
                     <Select
-                      label="Your Role"
-                      value={formData.role}
-                      onChange={(e) => update('role', e.target.value)}
+                      label="Industry"
+                      value={formData.industry}
+                      onChange={(e) => update('industry', e.target.value)}
                     >
-                      {ROLE_OPTIONS.map(({ value, label }) => (
+                      {INDUSTRY_OPTIONS.map(({ value, label }) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+
+                  <div className="mb-5">
+                    <Select
+                      label="Current billing platform"
+                      value={formData.platform}
+                      onChange={(e) => update('platform', e.target.value)}
+                    >
+                      {PLATFORM_OPTIONS.map(({ value, label }) => (
                         <option key={value} value={value}>
                           {label}
                         </option>
@@ -178,8 +211,8 @@ export default function Contact() {
 
                   <div className="mb-8">
                     <Textarea
-                      label="What would you like to build?"
-                      placeholder="Describe your challenge, current situation, or what you're hoping to achieve..."
+                      label="What do you want to fix?"
+                      placeholder="For example: we can't bill our new usage plan, invoicing is manual, month-end close takes too long..."
                       value={formData.message}
                       onChange={(e) => update('message', e.target.value)}
                       error={errors.message}
@@ -190,8 +223,8 @@ export default function Contact() {
                   {formState === 'error' && (
                     <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
                       Something went wrong. Please try again or email us directly at{' '}
-                      <a href="mailto:hello@disrupt.hub" className="font-semibold underline">
-                        hello@disrupt.hub
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
+                        {CONTACT_EMAIL}
                       </a>
                       .
                     </div>
@@ -260,8 +293,8 @@ export default function Contact() {
                 <ol className="space-y-4">
                   {[
                     { step: '1', text: 'We review your message and get context on your situation.' },
-                    { step: '2', text: 'A short intro call (30 min) to explore fit and define scope.' },
-                    { step: '3', text: 'A concrete proposal — not a pitch deck, a sprint plan.' },
+                    { step: '2', text: 'A short intro call (30 min) about your pricing, systems and goals.' },
+                    { step: '3', text: 'A concrete proposal, usually starting with a 2–4 week billing assessment.' },
                   ].map(({ step, text }) => (
                     <li key={step} className="flex items-start gap-3">
                       <span className="w-6 h-6 rounded-full bg-[var(--color-brand-purple)] text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">

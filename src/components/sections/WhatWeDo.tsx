@@ -1,36 +1,39 @@
+import { Link } from 'react-router-dom'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { Badge } from '@/components/ui/Badge'
 
 const OFFERINGS = [
   {
-    badge: 'AI Agents',
-    badgeVariant: 'purple' as const,
-    title: 'AI Agents for Development',
-    description:
-      'Custom AI agents that accelerate every stage of your software development lifecycle — from automated code review and documentation to intelligent test generation and incident triage.',
-    bullets: ['Autonomous PR review agents', 'AI-powered test coverage', 'Intelligent incident response', 'Code generation pipelines'],
+    badge: 'Quote-to-cash',
+    title: 'Quote-to-cash and CPQ',
+    description: 'Quotes that become contracts, subscriptions and invoices with no rekeying.',
     gradient: 'from-[#8B5CF6] to-[#6D28D9]',
-    iconPath: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+    iconPath:
+      'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
   },
   {
-    badge: 'Digitalization',
-    badgeVariant: 'blue' as const,
-    title: 'Digitalization of Business Processes',
-    description:
-      'We replace manual, error-prone workflows with intelligent, automated systems. From quote-to-cash pipelines to authentication infrastructure — built to scale with your business.',
-    bullets: ['End-to-end billing automation', 'Subscription & usage billing', 'OpenID / auth platforms', 'Legacy system modernisation'],
+    badge: 'Platforms',
+    title: 'Billing platforms',
+    description: 'Chargebee, Zuora, Zenskar and Lago, implemented, migrated and tuned.',
     gradient: 'from-[#3B82F6] to-[#2563EB]',
-    iconPath: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
+    iconPath:
+      'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
   },
   {
-    badge: 'CI/CD',
-    badgeVariant: 'purple' as const,
-    title: 'CI/CD for an Agentic World',
-    description:
-      'Modern delivery pipelines purpose-built for AI-heavy workloads. Ship agents, models, and traditional code with the same confidence — observable, testable, and rollback-ready.',
-    bullets: ['Agentic deployment pipelines', 'AI model versioning & rollback', 'Observability & alerting', 'Multi-environment promotion'],
+    badge: 'Integration',
+    title: 'Back-office integration',
+    description: 'APIs to your CRM, ERP, payments, tax and revenue recognition.',
+    gradient: 'from-[#6366F1] to-[#4F46E5]',
+    iconPath:
+      'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
+  },
+  {
+    badge: 'Automation',
+    title: 'AI-assisted billing operations',
+    description: 'Automated reconciliation, invoice checks, collections and anomaly alerts.',
     gradient: 'from-[#8B5CF6] to-[#3B82F6]',
-    iconPath: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+    iconPath:
+      'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
   },
 ]
 
@@ -40,29 +43,27 @@ export function WhatWeDo() {
   return (
     <section id="what-we-do" className="py-24" ref={sectionRef}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="reveal text-center mb-16">
           <Badge variant="gray" className="mb-4">What We Do</Badge>
           <h2 className="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold text-[var(--color-text-primary)] mb-4">
-            Three ways we drive impact
+            Lean, automated quote-to-cash
           </h2>
           <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-            Whether you're modernising processes, shipping AI products, or rebuilding delivery pipelines — we have a proven approach.
+            From the first quote to cash in the bank, we modernize the revenue back office one
+            well-defined project at a time.
           </p>
         </div>
 
-        {/* Offering cards */}
-        <div className="reveal-group grid md:grid-cols-3 gap-8">
-          {OFFERINGS.map(({ badge, badgeVariant, title, description, bullets, gradient, iconPath }) => (
+        <div className="reveal-group grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {OFFERINGS.map(({ badge, title, description, gradient, iconPath }) => (
             <div
               key={title}
               className="reveal bg-white rounded-2xl border border-[var(--color-border)] overflow-hidden card-hover flex flex-col"
             >
-              {/* Card header */}
-              <div className={`bg-gradient-to-br ${gradient} p-8 flex items-center justify-center`}>
-                <div className="w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center">
+              <div className={`bg-gradient-to-br ${gradient} p-6 flex items-center justify-center`}>
+                <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center">
                   <svg
-                    className="w-8 h-8 text-white"
+                    className="w-7 h-7 text-white"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -73,27 +74,24 @@ export function WhatWeDo() {
                   </svg>
                 </div>
               </div>
-
-              {/* Card body */}
-              <div className="p-7 flex flex-col flex-1">
-                <Badge variant={badgeVariant} className="mb-4 self-start">{badge}</Badge>
-                <h3 className="font-[var(--font-display)] text-xl font-bold text-[var(--color-text-primary)] mb-3 leading-snug">
+              <div className="p-6 flex flex-col flex-1">
+                <Badge variant="purple" className="mb-4 self-start">{badge}</Badge>
+                <h3 className="font-[var(--font-display)] text-lg font-bold text-[var(--color-text-primary)] mb-2 leading-snug">
                   {title}
                 </h3>
-                <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed mb-6">
-                  {description}
-                </p>
-                <ul className="mt-auto space-y-2">
-                  {bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]">
-                      <span className="mt-0.5 text-[var(--color-brand-purple)] font-bold">✓</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">{description}</p>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="reveal text-center mt-10">
+          <Link
+            to="/services"
+            className="text-sm font-semibold text-[var(--color-brand-purple)] hover:underline"
+          >
+            Explore all services →
+          </Link>
         </div>
       </div>
     </section>

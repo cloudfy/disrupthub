@@ -17,7 +17,7 @@ export function Logo({ variant = 'full', className = '', theme }: LogoProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={className}
-        aria-label="Disrupt.hub logo mark"
+        aria-label="Disrupt Hub logo mark"
       >
         <rect width="36" height="36" rx="9" fill="url(#logo-grad)" />
         {/* D glyph */}

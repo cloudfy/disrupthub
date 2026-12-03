@@ -5,8 +5,10 @@ import { Button } from '@/components/ui/Button'
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/how-we-build', label: 'How We Build' },
-  { to: '/projectmodel', label: 'Our Project Model' },
+  { to: '/services', label: 'Services' },
+  { to: '/industries', label: 'Industries' },
+  { to: '/how-we-work', label: 'How We Work' },
+  { to: '/platforms', label: 'Platforms' },
   { to: '/about', label: 'About' },
 ]
 
@@ -39,12 +41,12 @@ export function Navbar() {
         aria-label="Main navigation"
       >
         {/* Logo */}
-        <NavLink to="/" aria-label="Disrupt.hub — Home" className="flex-shrink-0">
+        <NavLink to="/" aria-label="Disrupt Hub — Home" className="flex-shrink-0">
           <Logo />
         </NavLink>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1 list-none m-0 p-0">
+        <ul className="hidden md:flex items-center gap-0.5 list-none m-0 p-0">
           {NAV_LINKS.map(({ to, label }) => (
             <li key={to}>
               <NavLink
@@ -52,7 +54,7 @@ export function Navbar() {
                 end={to === '/'}
                 className={({ isActive }) =>
                   [
-                    'px-4 py-2 rounded-lg text-[0.9375rem] font-medium transition-colors duration-150',
+                    'px-3 py-2 rounded-lg text-[0.9375rem] font-medium transition-colors duration-150',
                     isActive
                       ? 'text-[var(--color-brand-purple)] bg-[rgb(139_92_246/0.06)]'
                       : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-alt)]',
@@ -69,7 +71,7 @@ export function Navbar() {
         <div className="hidden md:block">
           <NavLink to="/contact" tabIndex={-1}>
             <Button variant="primary" size="sm">
-              Get in Touch
+              Book an assessment
             </Button>
           </NavLink>
         </div>
@@ -106,7 +108,7 @@ export function Navbar() {
       <div
         className={[
           'md:hidden overflow-hidden transition-all duration-300 ease-in-out bg-[var(--color-surface)] border-t border-[var(--color-border)]',
-          menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0',
+          menuOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0',
         ].join(' ')}
         aria-hidden={!menuOpen}
       >
@@ -132,7 +134,7 @@ export function Navbar() {
           <li className="pt-2">
             <NavLink to="/contact" tabIndex={-1}>
               <Button variant="primary" size="md" fullWidth>
-                Get in Touch
+                Book an assessment
               </Button>
             </NavLink>
           </li>

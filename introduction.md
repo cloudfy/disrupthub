@@ -1,4 +1,4 @@
-# Disrupt.hub — Modern AI Consultancy Website
+# Disrupt Hub — Billing & Finance Modernization Website
 
 ## Technology Stack
 
@@ -101,55 +101,45 @@ disrupthub/
     │   └── contact.ts              # sendContactEmail() via EmailJS SDK
     └── pages/
         ├── Home.tsx                # Composes all sections
-        ├── HowWeBuild.tsx          # 4-phase process + guiding principles
+        ├── Services.tsx, Industries.tsx, HowWeWork.tsx, Platforms.tsx
         ├── Contact.tsx             # Form + sidebar, client-side validation, EmailJS
         └── About.tsx               # Mission, values, placeholder team grid
 ```
 
 ## Pages & Routes
 
+Positioning: billing & finance modernization consultancy (Chargebee, Zuora, Zenskar, Lago, APIs) for media, software/IT and fintech. Copy source: the "Billing & Finance Modernization Website Narrative" doc. Per-page title, description and canonical are set with `usePageMeta()`; site constants and cited sources live in `src/lib/site.ts`.
+
 ### 1. Home (`/`)
-- **Hero** — bold headline, gradient stat cards, dual CTA buttons
-- **ValueProps** — three-column grid: speed / collaboration / delivery philosophy
-- **WhatWeDo** (`#what-we-do`) — three offering cards (AI Agents, Digitalization, CI/CD)
-- **CaseStories** — Keepit, Norlys, Camall with outcome metrics
-- **CTABanner** — dark section with purple glow, links to `/contact`
+- **Hero** — "Billing that keeps up with your pricing.", fact cards, CTAs to `/contact` and `/how-we-work`
+- **ProblemStrip** — "Your pricing evolved. Your billing didn't."
+- **WhatWeDo** (`#what-we-do`) — four tiles: quote-to-cash & CPQ, billing platforms, back-office integration, AI-assisted billing operations
+- **WhyNow** — three cited stats (Zuora, MGI Research, Deloitte), each linking to its source
+- **ValueProps** — the four messaging pillars
+- **HowWeWorkTeaser** — lead / assist / hybrid, plus industries strip
+- **CaseStories** — Keepit, Norlys (billing projects)
+- **CTABanner** — "Book a billing assessment"
 
-### 2. How We Build (`/how-we-build`)
-- Phase navigation pills (anchor links)
-- Four `PhaseCard` components (extracted sub-component to satisfy React hooks rules):
-  - **01 Specify** — discovery, spec
-  - **02 Adopt** — AI-assisted sprints, knowledge transfer
-  - **03 Deploy** — CI/CD, observability, rollback
-  - **04 Operate** — AI monitoring, drift detection
-- Guiding principles grid
-- Bottom CTA → `/contact`
-
-### 3. Contact (`/contact`)
-- Two-column layout: form + sticky info sidebar
-- Form fields: Name, Email, Company, Role (CTO/CFO/CPO/CEO/Lead/Other), Message
-- Client-side validation with per-field error display
-- `idle → loading → success/error` state machine
+### 2. Services (`/services`) — six services with outputs, anchor ids for footer links
+### 3. Industries (`/industries`) — media & publishing, software & IT, fintech
+### 4. How We Work (`/how-we-work`) — engagement models, artifacts by design, Assess → Design → Build → Migrate → Operate, specialist resources
+### 5. Platforms (`/platforms`) — Chargebee, Zuora, Zenskar, Lago, APIs & integration
+### 6. About (`/about`) — mission, values, team
+### 7. Contact (`/contact`)
+- Form fields: Name, Work email, Company, Industry, Current billing platform, What do you want to fix
 - Submits via `sendContactEmail()` in `src/lib/contact.ts` (EmailJS)
-- Success state replaces form with confirmation UI
 
-### 4. About (`/about`)
-- Mission narrative + stat grid (12+ systems, 3 countries, 100% production rate)
-- "How we operate" values: Ship then iterate / Radical transparency / Ownership by design
-- Placeholder team grid (4 profiles with initials avatars)
+Retired routes `/how-we-build` and `/projectmodel` redirect to `/how-we-work`. `public/sitemap.xml` and `public/robots.txt` list the live pages.
 
 ## Navigation
-- Sticky `Navbar` — transparent → frosted-glass on scroll
-- Active route highlighted via React Router `NavLink` `isActive`
-- Mobile hamburger: animated three-line → X, slide-down drawer, closes on route change
-- "Get in Touch" CTA → `/contact`
-- `Footer` — dark background, Company + Services link columns
+- Sticky `Navbar` — Home, Services, Industries, How We Work, Platforms, About + "Book an assessment" CTA
+- `Footer` — Company + Services link columns
 
 ## Contact Form — EmailJS Setup
 The contact form uses **EmailJS** (browser-safe, no server required):
 1. Create account at [emailjs.com](https://www.emailjs.com/)
 2. Add an Email Service (Gmail, SMTP, etc.)
-3. Create a template with variables: `{{from_name}}`, `{{from_email}}`, `{{company}}`, `{{role}}`, `{{message}}`
+3. Create a template with variables: `{{from_name}}`, `{{from_email}}`, `{{company}}`, `{{industry}}`, `{{billing_platform}}`, `{{message}}`
 4. Copy your Service ID, Template ID, and Public Key
 5. Create `cp .env.example .env.local` and fill in the values
 6. For GitHub Pages deployment: add the three secrets in `Settings → Secrets and variables → Actions`
@@ -172,7 +162,7 @@ VITE_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxxxxxx
 - `public/404.html` handles SPA deep-link refreshes on GitHub Pages
 
 ### Custom Domain
-If using a custom domain (e.g. `disrupt.hub`):
+If using a custom domain (`www.disrupthub.cloud`):
 - Keep `base: '/'` in `vite.config.ts` (already set)
 - Add a `CNAME` file to `public/` containing your domain
 - Configure DNS CNAME/A records per GitHub Pages docs
@@ -200,7 +190,6 @@ npm run preview
 
 - **Keepit** — Designing, integrating and building a modern billing infrastructure for contracted subscription and usage-based billing. End-to-end Quote-to-Cash, from lead to product.
 - **Norlys** — Consolidating, building and operating billing infrastructure to support new workloads and services growth across a multi-BU energy company.
-- **Camall** — Building, scaling and launching a modern OpenID Connect authentication provider for European enterprise customers.
 
 ## Decisions & Rationale
 

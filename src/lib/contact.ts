@@ -6,7 +6,8 @@ export interface ContactFormData {
   name: string
   email: string
   company: string
-  role: string
+  industry: string
+  platform: string
   message: string
 }
 
@@ -35,7 +36,9 @@ export async function sendContactEmail(data: ContactFormData): Promise<void> {
       from_name: data.name,
       from_email: data.email,
       company: data.company,
-      role: data.role,
+      // The EmailJS template must reference {{industry}} and {{billing_platform}}.
+      industry: data.industry,
+      billing_platform: data.platform,
       message: data.message,
     },
     publicKey,

@@ -6,10 +6,7 @@ export function CTABanner() {
   const ref = useScrollReveal<HTMLElement>()
 
   return (
-    <section
-      ref={ref}
-      className="reveal relative overflow-hidden py-24 section-dark"
-    >
+    <section ref={ref} className="reveal relative overflow-hidden py-24 section-dark">
       {/* Background glow effects */}
       <div
         aria-hidden
@@ -32,10 +29,10 @@ export function CTABanner() {
 
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p className="text-sm uppercase tracking-widest font-semibold text-[#A78BFA] mb-4">
-          Ready for production?
+          Billing assessment
         </p>
-        <h2 className="font-[var(--font-display)] text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
-          Ready to{' '}
+        <h2 className="font-[var(--font-display)] text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
+          Find out where your quote-to-cash leaks{' '}
           <span
             style={{
               background: 'linear-gradient(135deg, #A78BFA 0%, #60A5FA 100%)',
@@ -44,21 +41,22 @@ export function CTABanner() {
               backgroundClip: 'text',
             }}
           >
-            disrupt?
+            time and revenue.
           </span>
         </h2>
         <p className="text-lg text-[#A1A1AA] leading-relaxed max-w-xl mx-auto mb-10">
-          Let's scope your first sprint together. No decks, no delays — just a conversation about what you want to ship.
+          In two to four weeks we map your quote-to-cash end to end, quantify manual work and leakage,
+          and hand you a prioritized roadmap.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link to="/contact" tabIndex={-1}>
             <Button variant="primary" size="lg">
-              Start a Conversation →
+              Book a billing assessment →
             </Button>
           </Link>
-          <Link to="/how-we-build" tabIndex={-1}>
+          <Link to="/how-we-work" tabIndex={-1}>
             <Button variant="outline" size="lg">
-              See Our Process
+              See how we work
             </Button>
           </Link>
         </div>
